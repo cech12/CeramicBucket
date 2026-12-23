@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "ceramicbucket:milk/milks_animals_and_is_drunk",
+  "environment": "ceramicbucket:default",
+  "structure": "ceramicbucket:platform",
+  "max_ticks": 100
+}
