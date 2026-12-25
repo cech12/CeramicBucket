@@ -37,12 +37,12 @@ public class FabricConfigHelper implements ConfigData, IConfigHelper {
 
     @Override
     public int getBreakTemperature() {
-        return Math.clamp((int) getConfig().BREAK_TEMPERATURE, BREAK_TEMPERATURE_MIN, BREAK_TEMPERATURE_MAX);
+        return Math.clamp(getConfig().BREAK_TEMPERATURE, BREAK_TEMPERATURE_MIN, BREAK_TEMPERATURE_MAX);
     }
 
     @Override
     public int getDurability() {
-        return Math.clamp((int) getConfig().DURABILITY, DURABILITY_MIN, DURABILITY_MAX);
+        return Math.clamp(getConfig().DURABILITY, DURABILITY_MIN, DURABILITY_MAX);
     }
 
     @Override
