@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "ceramicbucket:block/lava_into_cauldron_breaks_the_bucket",
+  "environment": "ceramicbucket:default",
+  "structure": "ceramicbucket:platform",
+  "max_ticks": 100
+}
