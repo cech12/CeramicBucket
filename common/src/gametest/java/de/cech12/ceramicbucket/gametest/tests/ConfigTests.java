@@ -86,7 +86,10 @@ public final class ConfigTests {
 
     /** Also values that do not fit into an integer are limited (somebody deactivates the breaking with a huge number). */
     public static void hugeValuesAreLimited(GameTestHelper helper) {
-        TestUtils.assertEquals(helper, valueOf("BREAK_TEMPERATURE", 1L << 32), RANGES.get("BREAK_TEMPERATURE").max(), "break temperature 2^32");
+        RANGES.forEach((option, range) -> {
+            TestUtils.assertEquals(helper, valueOf(option, 1L << 32), range.max(), option + " 2^32");
+            TestUtils.assertEquals(helper, valueOf(option, -(1L << 32)), range.min(), option + " -2^32");
+        });
         helper.succeed();
     }
 
