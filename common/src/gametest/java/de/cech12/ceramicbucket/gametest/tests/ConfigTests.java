@@ -3,8 +3,6 @@ package de.cech12.ceramicbucket.gametest.tests;
 import de.cech12.ceramicbucket.gametest.CeramicBucketGameTests;
 import de.cech12.ceramicbucket.gametest.Config;
 import de.cech12.ceramicbucket.gametest.GameTestPlatform;
-import de.cech12.ceramicbucket.gametest.KnownIssues;
-import de.cech12.ceramicbucket.gametest.Platforms;
 import de.cech12.ceramicbucket.gametest.Resources;
 import de.cech12.ceramicbucket.gametest.TestUtils;
 import de.cech12.ceramicbucket.platform.Services;
@@ -13,7 +11,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.IntSupplier;
 
 /**
@@ -89,8 +86,11 @@ public final class ConfigTests {
 
     /** Also values that do not fit into an integer are limited (somebody deactivates the breaking with a huge number). */
     public static void hugeValuesAreLimited(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-1: config numbers above the integer range are cut off", Set.of(Platforms.FABRIC), () ->
-                TestUtils.assertEquals(helper, valueOf("BREAK_TEMPERATURE", 1L << 32), RANGES.get("BREAK_TEMPERATURE").max(), "break temperature 2^32"));
+        RANGES.forEach((option, range) -> {
+            TestUtils.assertEquals(helper, valueOf(option, 1L << 32), range.max(), option + " 2^32");
+            TestUtils.assertEquals(helper, valueOf(option, -(1L << 32)), range.min(), option + " -2^32");
+        });
+        helper.succeed();
     }
 
     /** The tooltips in the config screen (Cloth Config, Fabric) show the real defaults and ranges in every language. */

@@ -5,8 +5,6 @@ import de.cech12.bucketlib.api.item.UniversalBucketItem;
 import de.cech12.ceramicbucket.Constants;
 import de.cech12.ceramicbucket.gametest.BucketUtils;
 import de.cech12.ceramicbucket.gametest.CeramicBucketGameTests;
-import de.cech12.ceramicbucket.gametest.KnownIssues;
-import de.cech12.ceramicbucket.gametest.Platforms;
 import de.cech12.ceramicbucket.gametest.Resources;
 import de.cech12.ceramicbucket.gametest.TestUtils;
 import de.cech12.ceramicbucket.init.ModTags;
@@ -61,12 +59,11 @@ public final class ResourceTests {
 
     /** The name of the fluid tag (shown by recipe viewers) is translated in English. */
     public static void tagNamesAreTranslated(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-2: the translation key of the fluid tag has the wrong mod id", Platforms.ALL, () -> {
-            for (TagKey<?> tag : List.of(ModTags.Fluids.CERAMIC_CRACKING)) {
-                String key = "tag.fluid." + tag.location().toLanguageKey();
-                helper.assertTrue(Resources.language(helper, "en_us").has(key), "en_us does not translate " + key);
-            }
-        });
+        for (TagKey<?> tag : List.of(ModTags.Fluids.CERAMIC_CRACKING)) {
+            String key = "tag.fluid." + tag.location().toLanguageKey();
+            helper.assertTrue(Resources.language(helper, "en_us").has(key), "en_us does not translate " + key);
+        }
+        helper.succeed();
     }
 
     /** The item definitions of all items exist and reference existing models and textures. */
