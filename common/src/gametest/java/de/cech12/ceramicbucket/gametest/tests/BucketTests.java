@@ -17,7 +17,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.cubemob.SulfurCube;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -204,19 +203,13 @@ public final class BucketTests {
     /** All entities with a vanilla bucket and the fluid of this bucket. */
     private static final Map<EntityType<? extends Mob>, Fluid> ENTITIES = Map.of(
             EntityType.SALMON, Fluids.WATER, EntityType.COD, Fluids.WATER, EntityType.PUFFERFISH, Fluids.WATER,
-            EntityType.TROPICAL_FISH, Fluids.WATER, EntityType.AXOLOTL, Fluids.WATER, EntityType.TADPOLE, Fluids.WATER,
-            EntityType.SULFUR_CUBE, Fluids.EMPTY);
+            EntityType.TROPICAL_FISH, Fluids.WATER, EntityType.AXOLOTL, Fluids.WATER, EntityType.TADPOLE, Fluids.WATER);
 
     private static Entity spawn(GameTestHelper helper, EntityType<? extends Mob> type) {
-        Mob entity = helper.spawnWithNoFreeWill(type, CONTENT);
-        if (entity instanceof SulfurCube sulfurCube) {
-            sulfurCube.setSize(2, true);
-            sulfurCube.setBaby(false);
-        }
-        return entity;
+        return helper.spawnWithNoFreeWill(type, CONTENT);
     }
 
-    /** Fish, axolotls, tadpoles (with water) and sulfur cubes (without fluid) can be transported. */
+    /** Fish, axolotls and tadpoles can be transported. */
     public static void entitiesArePickedUpAndReleased(GameTestHelper helper) {
         ENTITIES.forEach((type, fluid) -> {
             Entity entity = spawn(helper, type);

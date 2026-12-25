@@ -3,6 +3,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
+## [Unreleased]
+### Changed
+- BucketLib 1.21.11-4.7.2.1 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
+
+### Fixed
+- config numbers that do not fit into an integer were cut off instead of limited to the maximum (Fabric/Quilt) #110
+- the name of the fluid tag `ceramicbucket:ceramic_cracking` was not translated #111
+
 ## [1.21.11-6.7.0.0] - 2026-04-24
 ### Changed
 - Updated to Minecraft 1.21.11 (Fabric 0.141.3+1.21.11, NeoForge 21.11.42)

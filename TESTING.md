@@ -29,7 +29,7 @@ available, the server start test fails and a release on a tag is not published u
 
 ## Running the tests locally
 
-GameTests (Java 25 toolchain is provisioned by Gradle):
+GameTests (Java 21 toolchain is provisioned by Gradle):
 
 ```bash
 ./gradlew runGameTestServer              # all loaders
@@ -134,9 +134,9 @@ are affected by a known issue (see below).
 | Fluids of the tag `ceramicbucket:ceramic_cracking` break the bucket, too | `fluid/fluids_of_the_cracking_tag_break_the_bucket` |
 | Powder snow | `block/powder_snow_is_picked_up_and_placed` |
 | Water, lava and powder snow cauldrons | `block/cauldrons`, `block/lava_into_cauldron_breaks_the_bucket` |
-| Fish, axolotl, tadpole and sulfur cube, can be disabled | `entity/fish_and_other_entities_are_picked_up_and_released`, `entity/fish_obtaining_can_be_disabled` |
+| Fish, axolotl and tadpole, can be disabled | `entity/fish_and_other_entities_are_picked_up_and_released`, `entity/fish_obtaining_can_be_disabled` |
 | Milking cows, goats and mooshrooms, drinking milk, can be disabled | `milk/milks_animals_and_is_drunk`, `milk/milking_can_be_disabled` |
-| Dispensers fill and empty the bucket, a bucket with lava breaks | `dispenser/picks_up_water`, `dispenser/picks_up_lava`, `dispenser/picks_up_powder_snow`, `dispenser/places_water`, `dispenser/places_powder_snow`, `dispenser/releases_salmon`, `dispenser/releases_sulfur_cube`, `dispenser/bucket_with_lava_breaks` |
+| Dispensers fill and empty the bucket, a bucket with lava breaks | `dispenser/picks_up_water`, `dispenser/picks_up_lava`, `dispenser/picks_up_powder_snow`, `dispenser/places_water`, `dispenser/places_powder_snow`, `dispenser/releases_salmon`, `dispenser/bucket_with_lava_breaks` |
 
 ### Durability and fuel
 
@@ -164,10 +164,10 @@ are affected by a known issue (see below).
 | Feature | Test(s) |
 |---|---|
 | Defaults, also while the config is not loaded (NeoForge) | `config/default_values`, `config/default_values_while_not_loaded` |
-| Values outside the documented ranges are limited | `config/values_are_limited`, `config/huge_values_are_limited` (KI-1) |
+| Values outside the documented ranges are limited | `config/values_are_limited`, `config/huge_values_are_limited` |
 | The config screen tooltips (Fabric) show the real defaults and ranges | `config/tooltips_show_defaults_and_ranges` |
 | Names are translated in every shipped language, the name contains the content | `resources/names_are_translated`, `resources/english_names` |
-| The fluid tag has a translated name | `resources/tag_names_are_translated` (KI-2) |
+| The fluid tag has a translated name | `resources/tag_names_are_translated` |
 | Item definitions, models and textures exist | `resources/models_and_textures_exist` |
 
 On NeoForge the config system corrects values outside the range when it loads the file. The adapter applies the same
@@ -187,18 +187,17 @@ These bugs were found by the tests and are not fixed yet. Their tests are marked
 
 | Id | Loader | Bug | Cause |
 |---|---|---|---|
-| KI-1 | Fabric | Config numbers that do not fit into an integer are not limited to the maximum, but cut off (4294967296 becomes 0, so every fluid breaks the bucket) | `FabricConfigHelper` casts the `long` to `int` before `Math.clamp` |
-| KI-2 | all | The name of the fluid tag is not translated in recipe viewers | The language files use the key `tag.fluid.woodenbucket.ceramic_cracking` with the mod id of Wooden Bucket |
-| KI-3 | all | The creative tab lists a milk bucket although milking is disabled | Bug of BucketLib ([#92](https://github.com/cech12/BucketLib/issues/92)), fixed there after 26.3-5.3.0.1. The marker can be removed with the next BucketLib update |
+| KI-3 | all | The creative tab lists a milk bucket although milking is disabled | Bug of BucketLib ([#92](https://github.com/cech12/BucketLib/issues/92)). The marker can be removed with a BucketLib version for 1.21.11 that contains the fix |
+| KI-4 | NeoForge | Dispensers destroy a single bucket when it is filled with a fluid or emptied | NeoForge 21.11 returns the wrong stack, a workaround in BucketLib is needed ([#128](https://github.com/cech12/BucketLib/issues/128)) |
 
 ## Code coverage
 
 Every `runGameTestServer` run measures the coverage of the mod classes with JaCoCo and prints it. The html report is in
-`<loader>/build/reports/jacoco/gametest/html/index.html`. State of 26.3-7.2.0.0:
+`<loader>/build/reports/jacoco/gametest/html/index.html`. State of 1.21.11-6.7.0.0:
 
 | Loader | Lines | Instructions | Branches |
 |---|---|---|---|
-| Fabric | 95.9% | 96.6% | 50.0% |
+| Fabric | 95.9% | 96.5% | 50.0% |
 | NeoForge | 97.2% | 96.9% | 66.7% |
 
 Not measured: the client classes (`compat`: ModMenu). The rest cannot be reached in a game test: the production

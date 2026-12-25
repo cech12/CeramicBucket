@@ -67,8 +67,7 @@ public final class ItemTests {
         for (ItemStack stack : List.of(BucketUtils.empty(), BucketUtils.withFluid(Fluids.WATER), BucketUtils.withFluid(Fluids.LAVA), BucketUtils.withMilk(),
                 BucketUtils.withBlock(Blocks.POWDER_SNOW), BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON), BucketUtils.withEntity(Fluids.WATER, EntityType.COD),
                 BucketUtils.withEntity(Fluids.WATER, EntityType.PUFFERFISH), BucketUtils.withEntity(Fluids.WATER, EntityType.TROPICAL_FISH),
-                BucketUtils.withEntity(Fluids.WATER, EntityType.AXOLOTL), BucketUtils.withEntity(Fluids.WATER, EntityType.TADPOLE),
-                BucketUtils.withEntity(Fluids.EMPTY, EntityType.SULFUR_CUBE))) {
+                BucketUtils.withEntity(Fluids.WATER, EntityType.AXOLOTL), BucketUtils.withEntity(Fluids.WATER, EntityType.TADPOLE))) {
             helper.assertTrue(contains(tab, stack), "the creative tab does not contain " + TestUtils.describe(stack));
         }
         helper.succeed();
