@@ -1,5 +1,5 @@
 {
-  "tag.fluid.woodenbucket.ceramic_cracking": "Fluids that crack the Ceramic Bucket",
+  "tag.fluid.ceramicbucket.ceramic_cracking": "Fluids that crack the Ceramic Bucket",
 
   "item.ceramicbucket.ceramic_bucket": "Ceramic Bucket",
   "item.ceramicbucket.ceramic_bucket.entity": "Ceramic Bucket of %s",
