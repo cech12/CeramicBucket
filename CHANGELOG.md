@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
-## [Unreleased]
+## [26.1.2-7.0.1.0] - 2026-12-27
 ### Changed
 - updated to Minecraft 26.1.2 (Fabric 0.150.0+26.1.2, NeoForge 26.1.2.74), Minecraft 26.1 and 26.1.1 are not supported anymore
 - updated ModMenu support (18.0.0-beta.1) (Fabric/Quilt)
