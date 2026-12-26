@@ -5,9 +5,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 ### Changed
-- BucketLib 1.21.11-4.7.2.1 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
+- BucketLib 1.21.11-4.7.2.2 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
 
 ### Fixed
+- creative tab listed a milk bucket although milking is disabled, this is fixed by the required BucketLib version
+- dispensers destroyed a single bucket when it was filled with a fluid or emptied, this is fixed by the required BucketLib version (NeoForge)
 - config numbers that do not fit into an integer were cut off instead of limited to the maximum (Fabric/Quilt) #110
 - the name of the fluid tag `ceramicbucket:ceramic_cracking` was not translated #111
 

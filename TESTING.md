@@ -183,12 +183,10 @@ correction, so there the tests check the range of the config definition, not the
 
 ## Known issues
 
-These bugs were found by the tests and are not fixed yet. Their tests are marked with `KnownIssues`.
+There are currently no known issues. New ones are marked with `KnownIssues` and listed in this table:
 
 | Id | Loader | Bug | Cause |
 |---|---|---|---|
-| KI-3 | all | The creative tab lists a milk bucket although milking is disabled | Bug of BucketLib ([#92](https://github.com/cech12/BucketLib/issues/92)). The marker can be removed with a BucketLib version for 1.21.11 that contains the fix |
-| KI-4 | NeoForge | Dispensers destroy a single bucket when it is filled with a fluid or emptied | NeoForge 21.11 returns the wrong stack, a workaround in BucketLib is needed ([#128](https://github.com/cech12/BucketLib/issues/128)) |
 
 ## Code coverage
 

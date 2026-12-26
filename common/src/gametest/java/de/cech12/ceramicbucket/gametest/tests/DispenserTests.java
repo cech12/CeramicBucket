@@ -2,8 +2,6 @@ package de.cech12.ceramicbucket.gametest.tests;
 
 import de.cech12.ceramicbucket.gametest.BucketUtils;
 import de.cech12.ceramicbucket.gametest.CeramicBucketGameTests;
-import de.cech12.ceramicbucket.gametest.KnownIssues;
-import de.cech12.ceramicbucket.gametest.Platforms;
 import de.cech12.ceramicbucket.gametest.TestUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,8 +14,6 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-
-import java.util.Set;
 
 /**
  * Dispensers fill and empty the bucket. This only works if the mod registers its bucket at BucketLib.
@@ -47,18 +43,12 @@ public final class DispenserTests {
         return dispenser;
     }
 
-    /** Checks the content after dispensing. NeoForge loses buckets when their fluid changes. */
-    private static void checkContent(GameTestHelper helper, boolean isWithoutFluid, Runnable check) {
-        KnownIssues.check(helper, "KI-4: NeoForge 21.11 destroys single buckets with fluid (cech12/BucketLib#128)", isWithoutFluid ? Set.of() : Set.of(Platforms.NEOFORGE), check);
-    }
-
     private static void picksUp(GameTestHelper helper, Block block, ItemStack expected) {
         helper.setBlock(TARGET, block);
         DispenserBlockEntity dispenser = dispense(helper, BucketUtils.empty());
         helper.succeedWhen(() -> {
             helper.assertBlockPresent(Blocks.AIR, TARGET);
-            checkContent(helper, block.defaultBlockState().getFluidState().isEmpty(), () ->
-                    helper.assertTrue(ItemStack.matches(dispenser.getItem(0), expected), "the dispenser contains " + TestUtils.describe(dispenser.getItem(0))));
+            helper.assertTrue(ItemStack.matches(dispenser.getItem(0), expected), "the dispenser contains " + TestUtils.describe(dispenser.getItem(0)));
         });
     }
 
@@ -66,7 +56,7 @@ public final class DispenserTests {
         DispenserBlockEntity dispenser = dispense(helper, filled);
         helper.succeedWhen(() -> {
             helper.assertBlockPresent(expected, TARGET);
-            checkContent(helper, expected.defaultBlockState().getFluidState().isEmpty(), () -> BucketUtils.assertEmptyBucket(helper, dispenser.getItem(0), BucketUtils.damageAfterOneUse()));
+            BucketUtils.assertEmptyBucket(helper, dispenser.getItem(0), BucketUtils.damageAfterOneUse());
         });
     }
 
@@ -75,7 +65,7 @@ public final class DispenserTests {
         helper.succeedWhen(() -> {
             helper.assertEntityPresent(type);
             TestUtils.assertEquals(helper, helper.getBlockState(TARGET).getFluidState().getType(), fluid, "placed fluid");
-            checkContent(helper, false, () -> BucketUtils.assertEmptyBucket(helper, dispenser.getItem(0), BucketUtils.damageAfterOneUse()));
+            BucketUtils.assertEmptyBucket(helper, dispenser.getItem(0), BucketUtils.damageAfterOneUse());
         });
     }
 
