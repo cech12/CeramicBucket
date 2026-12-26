@@ -4,8 +4,6 @@ import de.cech12.ceramicbucket.Constants;
 import de.cech12.ceramicbucket.gametest.BucketUtils;
 import de.cech12.ceramicbucket.gametest.CeramicBucketGameTests;
 import de.cech12.ceramicbucket.gametest.Config;
-import de.cech12.ceramicbucket.gametest.KnownIssues;
-import de.cech12.ceramicbucket.gametest.Platforms;
 import de.cech12.ceramicbucket.gametest.TestUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -82,8 +80,7 @@ public final class ItemTests {
                 Collection<ItemStack> tab = TestUtils.rebuildCreativeTab(helper, TOOLS_TAB);
                 helper.assertTrue(contains(tab, BucketUtils.withFluid(Fluids.WATER)), "the water bucket is missing");
                 helper.assertFalse(contains(tab, salmon), "the salmon bucket is listed although fish obtaining is disabled");
-                KnownIssues.check(helper, "KI-3: BucketLib lists milk buckets although milking is disabled (cech12/BucketLib#92)", Platforms.ALL, () ->
-                        helper.assertFalse(contains(tab, milk), "the milk bucket is listed although milking is disabled"));
+                helper.assertFalse(contains(tab, milk), "the milk bucket is listed although milking is disabled");
             });
         } finally {
             TestUtils.rebuildCreativeTab(helper, TOOLS_TAB);

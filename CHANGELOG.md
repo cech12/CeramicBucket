@@ -7,9 +7,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 ### Changed
 - updated to Minecraft 26.1.2 (Fabric 0.150.0+26.1.2, NeoForge 26.1.2.74), Minecraft 26.1 and 26.1.1 are not supported anymore
 - updated ModMenu support (18.0.0-beta.1) (Fabric/Quilt)
-- BucketLib 26.1.2-5.1.0.1 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
+- BucketLib 26.1.2-5.1.0.2 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
 
 ### Fixed
+- creative tab listed a milk bucket although milking is disabled, this is fixed by the required BucketLib version
 - dispensers destroyed a single bucket when it was filled with a fluid or emptied, this is fixed by the required NeoForge version (NeoForge)
 - config numbers that do not fit into an integer were cut off instead of limited to the maximum (Fabric/Quilt) #110
 - the name of the fluid tag `ceramicbucket:ceramic_cracking` was not translated #111
