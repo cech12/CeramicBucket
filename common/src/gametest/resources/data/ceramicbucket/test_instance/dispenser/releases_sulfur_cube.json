@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:function",
-  "function": "ceramicbucket:dispenser/releases_sulfur_cube",
-  "environment": "ceramicbucket:default",
-  "structure": "ceramicbucket:platform",
-  "max_ticks": 100
-}

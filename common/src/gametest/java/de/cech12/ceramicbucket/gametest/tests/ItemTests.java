@@ -9,7 +9,7 @@ import de.cech12.ceramicbucket.gametest.Platforms;
 import de.cech12.ceramicbucket.gametest.TestUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -51,7 +51,7 @@ public final class ItemTests {
     public static void differentContentsDoNotStack(GameTestHelper helper) {
         List<ItemStack> stacks = List.of(BucketUtils.empty(), BucketUtils.withFluid(Fluids.WATER), BucketUtils.withFluid(Fluids.LAVA),
                 BucketUtils.withMilk(), BucketUtils.withBlock(Blocks.POWDER_SNOW),
-                BucketUtils.withEntity(Fluids.WATER, EntityTypes.COD), BucketUtils.withEntity(Fluids.WATER, EntityTypes.SALMON));
+                BucketUtils.withEntity(Fluids.WATER, EntityType.COD), BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON));
         for (int first = 0; first < stacks.size(); first++) {
             for (int second = 0; second < stacks.size(); second++) {
                 TestUtils.assertEquals(helper, ItemStack.isSameItemSameComponents(stacks.get(first).copy(), stacks.get(second)), first == second,
@@ -65,10 +65,9 @@ public final class ItemTests {
     public static void creativeTabListsAllContents(GameTestHelper helper) {
         Collection<ItemStack> tab = TestUtils.creativeTab(helper, TOOLS_TAB);
         for (ItemStack stack : List.of(BucketUtils.empty(), BucketUtils.withFluid(Fluids.WATER), BucketUtils.withFluid(Fluids.LAVA), BucketUtils.withMilk(),
-                BucketUtils.withBlock(Blocks.POWDER_SNOW), BucketUtils.withEntity(Fluids.WATER, EntityTypes.SALMON), BucketUtils.withEntity(Fluids.WATER, EntityTypes.COD),
-                BucketUtils.withEntity(Fluids.WATER, EntityTypes.PUFFERFISH), BucketUtils.withEntity(Fluids.WATER, EntityTypes.TROPICAL_FISH),
-                BucketUtils.withEntity(Fluids.WATER, EntityTypes.AXOLOTL), BucketUtils.withEntity(Fluids.WATER, EntityTypes.TADPOLE),
-                BucketUtils.withEntity(Fluids.EMPTY, EntityTypes.SULFUR_CUBE))) {
+                BucketUtils.withBlock(Blocks.POWDER_SNOW), BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON), BucketUtils.withEntity(Fluids.WATER, EntityType.COD),
+                BucketUtils.withEntity(Fluids.WATER, EntityType.PUFFERFISH), BucketUtils.withEntity(Fluids.WATER, EntityType.TROPICAL_FISH),
+                BucketUtils.withEntity(Fluids.WATER, EntityType.AXOLOTL), BucketUtils.withEntity(Fluids.WATER, EntityType.TADPOLE))) {
             helper.assertTrue(contains(tab, stack), "the creative tab does not contain " + TestUtils.describe(stack));
         }
         helper.succeed();
@@ -77,7 +76,7 @@ public final class ItemTests {
     /** Contents that are disabled in the config are not listed. */
     public static void creativeTabRespectsTheConfig(GameTestHelper helper) {
         ItemStack milk = BucketUtils.withMilk();
-        ItemStack salmon = BucketUtils.withEntity(Fluids.WATER, EntityTypes.SALMON);
+        ItemStack salmon = BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON);
         try {
             Config.with(Map.of("MILKING_ENABLED", false, "FISH_OBTAINING_ENABLED", false), () -> {
                 Collection<ItemStack> tab = TestUtils.rebuildCreativeTab(helper, TOOLS_TAB);

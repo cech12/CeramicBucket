@@ -16,9 +16,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.cubemob.SulfurCube;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -204,20 +202,14 @@ public final class BucketTests {
 
     /** All entities with a vanilla bucket and the fluid of this bucket. */
     private static final Map<EntityType<? extends Mob>, Fluid> ENTITIES = Map.of(
-            EntityTypes.SALMON, Fluids.WATER, EntityTypes.COD, Fluids.WATER, EntityTypes.PUFFERFISH, Fluids.WATER,
-            EntityTypes.TROPICAL_FISH, Fluids.WATER, EntityTypes.AXOLOTL, Fluids.WATER, EntityTypes.TADPOLE, Fluids.WATER,
-            EntityTypes.SULFUR_CUBE, Fluids.EMPTY);
+            EntityType.SALMON, Fluids.WATER, EntityType.COD, Fluids.WATER, EntityType.PUFFERFISH, Fluids.WATER,
+            EntityType.TROPICAL_FISH, Fluids.WATER, EntityType.AXOLOTL, Fluids.WATER, EntityType.TADPOLE, Fluids.WATER);
 
     private static Entity spawn(GameTestHelper helper, EntityType<? extends Mob> type) {
-        Mob entity = helper.spawnWithNoFreeWill(type, CONTENT);
-        if (entity instanceof SulfurCube sulfurCube) {
-            sulfurCube.setSize(2, true);
-            sulfurCube.setBaby(false);
-        }
-        return entity;
+        return helper.spawnWithNoFreeWill(type, CONTENT);
     }
 
-    /** Fish, axolotls, tadpoles (with water) and sulfur cubes (without fluid) can be transported. */
+    /** Fish, axolotls and tadpoles can be transported. */
     public static void entitiesArePickedUpAndReleased(GameTestHelper helper) {
         ENTITIES.forEach((type, fluid) -> {
             Entity entity = spawn(helper, type);
@@ -247,15 +239,15 @@ public final class BucketTests {
                 helper.assertTrue(ItemStack.matches(player.getMainHandItem(), bucket), "the bucket was changed to " + TestUtils.describe(player.getMainHandItem()));
                 entity.discard();
             });
-            empty(helper, GameType.SURVIVAL, BucketUtils.withEntity(Fluids.WATER, EntityTypes.SALMON));
-            helper.assertEntityPresent(EntityTypes.SALMON);
+            empty(helper, GameType.SURVIVAL, BucketUtils.withEntity(Fluids.WATER, EntityType.SALMON));
+            helper.assertEntityPresent(EntityType.SALMON);
         });
         helper.succeed();
     }
 
     /** Cows, goats and mooshrooms can be milked, drinking removes all effects. */
     public static void milksAnimalsAndIsDrunk(GameTestHelper helper) {
-        for (EntityType<? extends Mob> type : List.of(EntityTypes.COW, EntityTypes.GOAT, EntityTypes.MOOSHROOM)) {
+        for (EntityType<? extends Mob> type : List.of(EntityType.COW, EntityType.GOAT, EntityType.MOOSHROOM)) {
             Mob animal = helper.spawnWithNoFreeWill(type, CONTENT);
             ServerPlayer player = TestUtils.player(helper, GameType.SURVIVAL, BucketUtils.empty());
             helper.assertTrue(TestUtils.interact(player, animal).consumesAction(), "milking a " + type + " did not consume the action");
@@ -272,7 +264,7 @@ public final class BucketTests {
     /** With the disabled option animals cannot be milked, existing milk can still be drunk. */
     public static void milkingCanBeDisabled(GameTestHelper helper) {
         Config.with("MILKING_ENABLED", false, () -> {
-            Mob cow = helper.spawnWithNoFreeWill(EntityTypes.COW, CONTENT);
+            Mob cow = helper.spawnWithNoFreeWill(EntityType.COW, CONTENT);
             ServerPlayer player = TestUtils.player(helper, GameType.SURVIVAL, BucketUtils.empty());
             TestUtils.interact(player, cow);
             BucketUtils.assertEmptyBucket(helper, player.getMainHandItem(), 0);

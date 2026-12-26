@@ -3,6 +3,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
+## [Unreleased]
+### Changed
+- updated to Minecraft 26.1.2 (Fabric 0.150.0+26.1.2, NeoForge 26.1.2.74), Minecraft 26.1 and 26.1.1 are not supported anymore
+- updated ModMenu support (18.0.0-beta.1) (Fabric/Quilt)
+- BucketLib 26.1.2-5.1.0.1 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
+
+### Fixed
+- dispensers destroyed a single bucket when it was filled with a fluid or emptied, this is fixed by the required NeoForge version (NeoForge)
+- config numbers that do not fit into an integer were cut off instead of limited to the maximum (Fabric/Quilt) #110
+- the name of the fluid tag `ceramicbucket:ceramic_cracking` was not translated #111
+
 ## [26.1-7.0.0.0] - 2026-05-05
 ### Changed
 - Updated to Minecraft 26.1 (Fabric 0.145.1+26.1, NeoForge 26.1.0.19-beta)

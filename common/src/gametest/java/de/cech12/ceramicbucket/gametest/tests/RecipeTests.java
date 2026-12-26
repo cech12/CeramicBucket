@@ -8,6 +8,7 @@ import de.cech12.ceramicbucket.gametest.TestUtils;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -74,13 +75,13 @@ public final class RecipeTests {
 
     /** Every dye colors the bucket, a second dye mixes the color. */
     public static void ceramicBucketIsDyed(GameTestHelper helper) {
-        for (Item dye : Items.DYE.asList()) {
+        for (Item dye : BuiltInRegistries.ITEM.stream().filter(DyeItem.class::isInstance).toList()) {
             helper.assertTrue(dye(helper, BucketUtils.empty(), dye).has(DataComponents.DYED_COLOR), dye + " does not color the bucket");
         }
-        ItemStack red = dye(helper, BucketUtils.empty(), Items.DYE.red());
+        ItemStack red = dye(helper, BucketUtils.empty(), Items.RED_DYE);
         DyedItemColor redColor = red.get(DataComponents.DYED_COLOR);
-        DyedItemColor mixed = dye(helper, red, Items.DYE.blue()).get(DataComponents.DYED_COLOR);
-        DyedItemColor blueColor = dye(helper, BucketUtils.empty(), Items.DYE.blue()).get(DataComponents.DYED_COLOR);
+        DyedItemColor mixed = dye(helper, red, Items.BLUE_DYE).get(DataComponents.DYED_COLOR);
+        DyedItemColor blueColor = dye(helper, BucketUtils.empty(), Items.BLUE_DYE).get(DataComponents.DYED_COLOR);
         helper.assertFalse(redColor.equals(mixed) || blueColor.equals(mixed), "a second dye does not mix the color: " + mixed);
         helper.succeed();
     }
@@ -88,8 +89,8 @@ public final class RecipeTests {
     /** Dyeing a filled bucket keeps the content and does not leave a second bucket. */
     public static void dyeingKeepsTheContent(GameTestHelper helper) {
         ItemStack bucket = BucketUtils.withFluid(Fluids.WATER);
-        TestUtils.assertEquals(helper, BucketLibUtil.getFluid(dye(helper, bucket, Items.DYE.red())), Fluids.WATER, "fluid in the dyed bucket");
-        CraftingInput input = CraftingInput.of(2, 1, List.of(bucket, new ItemStack(Items.DYE.red())));
+        TestUtils.assertEquals(helper, BucketLibUtil.getFluid(dye(helper, bucket, Items.RED_DYE)), Fluids.WATER, "fluid in the dyed bucket");
+        CraftingInput input = CraftingInput.of(2, 1, List.of(bucket, new ItemStack(Items.RED_DYE)));
         var recipe = helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel()).orElseThrow();
         helper.assertTrue(recipe.value().getRemainingItems(input).stream().allMatch(ItemStack::isEmpty), "dyeing leaves " + recipe.value().getRemainingItems(input));
         helper.succeed();

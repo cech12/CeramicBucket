@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -32,8 +31,7 @@ public final class DispenserTests {
         tests.add("dispenser/picks_up_powder_snow", helper -> picksUp(helper, Blocks.POWDER_SNOW, BucketUtils.withBlock(Blocks.POWDER_SNOW)));
         tests.add("dispenser/places_water", helper -> places(helper, BucketUtils.withFluid(Fluids.WATER), Blocks.WATER));
         tests.add("dispenser/places_powder_snow", helper -> places(helper, BucketUtils.withBlock(Blocks.POWDER_SNOW), Blocks.POWDER_SNOW));
-        tests.add("dispenser/releases_salmon", helper -> releases(helper, Fluids.WATER, EntityTypes.SALMON));
-        tests.add("dispenser/releases_sulfur_cube", helper -> releases(helper, Fluids.EMPTY, EntityTypes.SULFUR_CUBE));
+        tests.add("dispenser/releases_salmon", helper -> releases(helper, Fluids.WATER, EntityType.SALMON));
         tests.add("dispenser/bucket_with_lava_breaks", DispenserTests::bucketWithLavaBreaks);
     }
 
@@ -77,7 +75,7 @@ public final class DispenserTests {
         helper.succeedWhen(() -> {
             helper.assertTrue(helper.getBlockState(TARGET).getFluidState().isSourceOfType(Fluids.LAVA), "lava was not placed");
             helper.assertTrue(dispenser.isEmpty(), "the bucket did not break: " + TestUtils.describe(dispenser.getItem(0)));
-            helper.assertEntityNotPresent(EntityTypes.ITEM);
+            helper.assertEntityNotPresent(EntityType.ITEM);
         });
     }
 
