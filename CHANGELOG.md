@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
-## [Unreleased]
+## [1.21.11-6.7.0.1] - 2026-12-27
 ### Changed
 - BucketLib 1.21.11-4.7.2.2 or newer is required, with older versions a filled bucket as furnace fuel crashed dedicated servers
 
