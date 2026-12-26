@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "ceramicbucket:config/default_values_while_not_loaded",
+  "environment": "ceramicbucket:default",
+  "structure": "ceramicbucket:platform",
+  "max_ticks": 100
+}

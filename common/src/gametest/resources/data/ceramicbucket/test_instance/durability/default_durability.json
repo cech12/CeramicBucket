@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "ceramicbucket:durability/default_durability",
+  "environment": "ceramicbucket:default",
+  "structure": "ceramicbucket:platform",
+  "max_ticks": 100
+}

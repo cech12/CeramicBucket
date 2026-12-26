@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "ceramicbucket:durability/zero_makes_unbreakable",
+  "environment": "ceramicbucket:default",
+  "structure": "ceramicbucket:platform",
+  "max_ticks": 100
+}
