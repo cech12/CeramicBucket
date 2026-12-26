@@ -183,11 +183,10 @@ correction, so there the tests check the range of the config definition, not the
 
 ## Known issues
 
-These bugs were found by the tests and are not fixed yet. Their tests are marked with `KnownIssues`.
+There are currently no known issues. New ones are marked with `KnownIssues` and listed in this table:
 
 | Id | Loader | Bug | Cause |
 |---|---|---|---|
-| KI-3 | all | The creative tab lists a milk bucket although milking is disabled | Bug of BucketLib ([#92](https://github.com/cech12/BucketLib/issues/92)), fixed there for Minecraft 26.3 only until now. The marker can be removed as soon as there is a BucketLib version for 26.2 with the fix |
 
 ## Code coverage
 
