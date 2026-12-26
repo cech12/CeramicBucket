@@ -183,11 +183,10 @@ correction, so there the tests check the range of the config definition, not the
 
 ## Known issues
 
-These bugs were found by the tests and are not fixed yet. Their tests are marked with `KnownIssues`.
+There are currently no known issues. New ones are marked with `KnownIssues` and listed in this table:
 
 | Id | Loader | Bug | Cause |
 |---|---|---|---|
-| KI-3 | all | The creative tab lists a milk bucket although milking is disabled | Bug of BucketLib ([#92](https://github.com/cech12/BucketLib/issues/92)), fixed there after 26.3-5.3.0.1. The marker can be removed with the next BucketLib update |
 
 ## Code coverage
 
